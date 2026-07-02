@@ -1,0 +1,2021 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parteneriat Stație Încărcare EV @ The Fool Arena Nibiru</title>
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- PptxGenJS client-side PowerPoint Generator library -->
+    <script src="https://cdn.jsdelivr.net/gh/gitbrent/PptxGenJS@3.12.0/dist/pptxgen.bundle.js"></script>
+
+    <style>
+        :root {
+            --bg-color: #1a1a1a;
+            --panel-bg: #262526;
+            --card-border: #3c3a3c;
+            --accent-color: #f1e912; /* Headline Yellow */
+            --accent-hover: #d1c90f;
+            --accent-glow: rgba(241, 233, 18, 0.15);
+            --text-color: #f4f4f7;
+            --text-muted: #8e8e93;
+            --text-dimmed: #c5c5c9;
+            --border-color: #3c3a3c;
+            --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-mono: 'JetBrains Mono', SFMono-Regular, Consolas, monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-sans);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        /* SVG Noise Overlay for premium texture */
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            opacity: 0.015;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        /* Presentation Wrapper */
+        .presentation-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slider-wrapper {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.25, 1);
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 5rem 6rem 4rem 6rem;
+            position: relative;
+            background-color: var(--bg-color);
+            overflow: hidden;
+        }
+
+        /* Top Bar Navigation Info */
+        .top-bar {
+            position: absolute;
+            top: 2rem;
+            left: 6rem;
+            right: 6rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .top-tag {
+            font-family: var(--font-mono);
+            color: var(--accent-color);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .download-btn {
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #000000;
+            background-color: var(--accent-color);
+            border: 1px solid var(--accent-color);
+            padding: 0.5rem 1.2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 15px rgba(241, 233, 18, 0.1);
+        }
+
+        .download-btn:hover {
+            background-color: var(--accent-hover);
+            border-color: var(--accent-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 20px var(--accent-glow);
+        }
+
+        /* Slide Header */
+        .slide-header {
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 0.8rem;
+            max-width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+            z-index: 2;
+        }
+
+        .slide-title {
+            font-family: var(--font-sans);
+            font-size: 2.6rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: #ffffff;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+        }
+
+        .slide-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            font-weight: 400;
+            text-transform: uppercase;
+            font-family: var(--font-mono);
+            letter-spacing: 1px;
+        }
+
+        /* Slide Split Layouts */
+        .grid-split {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 4rem;
+            height: calc(100% - 130px);
+            align-items: center;
+            z-index: 2;
+        }
+
+        .grid-split-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .grid-split-right {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            position: relative;
+        }
+
+        /* Premium Frames */
+        .slide-image-frame {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            max-height: 380px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--card-border);
+            background-color: var(--panel-bg);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+        }
+
+        .slide-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.8s cubic-bezier(0.25, 1, 0.25, 1);
+        }
+
+        .slide-image-frame:hover .slide-image {
+            transform: scale(1.05);
+        }
+
+        .image-caption {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--accent-color);
+            text-align: center;
+            margin-top: 1rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        /* General Content Styling */
+        .content-group {
+            margin-bottom: 1.8rem;
+        }
+
+        .content-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .content-group-title {
+            font-family: var(--font-mono);
+            font-size: 1.1rem;
+            color: var(--accent-color);
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .lead-text {
+            font-size: 1.25rem;
+            line-height: 1.6;
+            color: #ffffff;
+            font-style: italic;
+            border-left: 3px solid var(--accent-color);
+            padding-left: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Bullets */
+        .checklist {
+            list-style: none;
+        }
+
+        .checklist li {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 0.85rem;
+            font-size: 1.05rem;
+            line-height: 1.5;
+            color: var(--text-dimmed);
+        }
+
+        .checklist li::before {
+            content: "→";
+            position: absolute;
+            left: 0.25rem;
+            color: var(--accent-color);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* Cover Slide */
+        .slide-cover {
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 8rem 6rem;
+        }
+
+        .cover-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(26,26,26,0.3) 0%, rgba(26,26,26,0.85) 60%, rgba(26,26,26,0.98) 100%);
+            z-index: 1;
+        }
+
+        .cover-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .cover-title {
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -2px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            color: #ffffff;
+        }
+
+        .cover-title span {
+            color: var(--accent-color);
+            text-shadow: 0 0 30px rgba(241, 233, 18, 0.3);
+        }
+
+        .cover-subtitle {
+            font-size: 1.6rem;
+            font-weight: 400;
+            color: var(--text-dimmed);
+            margin-bottom: 3rem;
+            max-width: 600px;
+        }
+
+        .cover-lockup {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            font-family: var(--font-mono);
+            font-size: 0.95rem;
+            color: #ffffff;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1.5rem;
+        }
+
+        .lockup-partner {
+            color: var(--accent-color);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* Full Bleed Slide Layout (Slide 3) */
+        .slide-full-bleed {
+            background-size: cover;
+            background-position: center;
+        }
+
+        .slide-full-bleed .cover-overlay {
+            background: linear-gradient(90deg, rgba(26,26,26,0.95) 0%, rgba(26,26,26,0.8) 40%, rgba(26,26,26,0.4) 100%);
+        }
+
+        /* Lead Gen Funnel (Slide 6) */
+        .funnel-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .funnel-step {
+            flex: 1;
+            background-color: var(--panel-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .funnel-step:hover {
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 25px var(--accent-glow);
+            transform: translateY(-3px);
+        }
+
+        .funnel-step-num {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .funnel-step-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+
+        .funnel-step-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .funnel-connector {
+            color: var(--accent-color);
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        /* Card Overlay/Grid Benefit Layouts */
+        .benefit-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            width: 100%;
+            height: calc(100% - 100px);
+            align-content: center;
+            z-index: 2;
+        }
+
+        .benefit-card {
+            background-color: rgba(38, 37, 38, 0.8);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 2.2rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .benefit-card:hover {
+            border-color: #c5c5c9;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.06);
+            transform: translateY(-4px);
+        }
+
+        .benefit-icon {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .benefit-title {
+            font-family: var(--font-sans);
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .benefit-text {
+            font-size: 0.95rem;
+            color: var(--text-dimmed);
+            line-height: 1.5;
+        }
+
+        /* Premium Commercial Offer Card (Slide 6) */
+        .vip-card-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+        }
+
+        .vip-card {
+            width: 100%;
+            max-width: 480px;
+            aspect-ratio: 1.6;
+            background: linear-gradient(135deg, #262526 0%, #1a1a1a 100%);
+            border: 1px solid rgba(241, 233, 18, 0.3);
+            border-radius: 16px;
+            padding: 2.5rem;
+            position: relative;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8), 0 0 40px rgba(241,233,18,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+
+        .vip-card::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(241,233,18,0.08) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .vip-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .vip-card-logo {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+        }
+
+        .vip-card-chip {
+            width: 45px;
+            height: 32px;
+            background: linear-gradient(135deg, #3c3a3c 0%, #262526 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+        }
+
+        .vip-card-body {
+            margin-top: 1.5rem;
+        }
+
+        .vip-card-title {
+            font-family: var(--font-mono);
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .vip-card-offer {
+            font-size: 0.95rem;
+            color: var(--accent-color);
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        .vip-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: auto;
+        }
+
+        .vip-card-holder {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Grid for Content (Slide 7 - Social Media) */
+        .social-mockups {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            width: 100%;
+            height: 100%;
+            align-items: center;
+        }
+
+        .mockup-card {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            aspect-ratio: 0.75;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.03);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .mockup-card:hover {
+            border-color: var(--accent-color);
+            transform: scale(1.03);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+        }
+
+        .mockup-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .mockup-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: #3c3a3c;
+            border: 1px solid var(--accent-color);
+        }
+
+        .mockup-user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mockup-username {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .mockup-location {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        .mockup-body {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            background-color: rgba(0, 0, 0, 0.3);
+            border-radius: 6px;
+            margin: 1rem 0;
+            padding: 1rem;
+            text-align: center;
+            font-style: italic;
+            font-size: 0.95rem;
+            color: var(--text-dimmed);
+        }
+
+        .mockup-footer {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--accent-color);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* 3-Column Partnership Packages Layout (Slide 8) */
+        .packages-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            width: 100%;
+            height: calc(100% - 100px);
+            align-content: center;
+            z-index: 2;
+        }
+
+        .package-card {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 2.5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.03);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+
+        .package-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 45px rgba(0,0,0,0.06);
+            border-color: #c5c5c9;
+        }
+
+        .package-card.highlight {
+            border: 2px solid var(--accent-color);
+            box-shadow: 0 15px 35px rgba(241, 233, 18, 0.08);
+        }
+
+        .package-card.highlight::after {
+            content: "RECOMMENDED";
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            color: #000000;
+            background-color: var(--accent-color);
+            padding: 0.2rem 0.6rem;
+            border-radius: 3px;
+            font-weight: 700;
+        }
+
+        .package-level {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .package-title {
+            font-family: var(--font-sans);
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin: 0.5rem 0 1.5rem 0;
+            text-transform: uppercase;
+        }
+
+        .package-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .package-features li {
+            position: relative;
+            padding-left: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--text-dimmed);
+            margin-bottom: 0.8rem;
+            line-height: 1.4;
+        }
+
+        .package-features li::before {
+            content: "•";
+            position: absolute;
+            left: 0.25rem;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        /* Global Editing & Save Toolbar */
+        .edit-toolbar {
+            position: fixed;
+            bottom: 2rem;
+            right: 6rem;
+            display: flex;
+            gap: 0.75rem;
+            z-index: 1000;
+        }
+
+        .edit-btn {
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #ffffff;
+            background-color: rgba(38, 37, 38, 0.9);
+            border: 1px solid var(--card-border);
+            padding: 0.5rem 1.2rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .edit-btn:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            transform: translateY(-1px);
+        }
+
+        .edit-btn.save-btn {
+            background-color: rgba(241, 233, 18, 0.15);
+            border-color: rgba(241, 233, 18, 0.4);
+            color: var(--accent-color);
+        }
+
+        .edit-btn.save-btn:hover {
+            background-color: var(--accent-color);
+            color: #000000;
+        }
+
+        .save-notification {
+            position: fixed;
+            bottom: 5.5rem;
+            right: 6rem;
+            background-color: #2e7d32;
+            color: #ffffff;
+            padding: 0.5rem 1.2rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: none;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Prominent Alert banner if localStorage fails */
+        .storage-warning-banner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #c62828;
+            color: #ffffff;
+            text-align: center;
+            padding: 0.75rem 1rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            z-index: 9999;
+            display: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        .storage-warning-banner button {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid #ffffff;
+            color: #ffffff;
+            padding: 0.2rem 0.6rem;
+            margin-left: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .storage-warning-banner button:hover {
+            background: #ffffff;
+            color: #c62828;
+        }
+
+        /* Navigation Interface */
+        .nav-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: rgba(26, 26, 26, 0.8);
+            border: 1px solid var(--card-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.2s ease;
+            color: #ffffff;
+            font-size: 1.5rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .nav-arrow:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            background-color: var(--panel-bg);
+            box-shadow: 0 0 15px rgba(241, 233, 18, 0.1);
+        }
+
+        .nav-prev {
+            left: 2rem;
+        }
+
+        .nav-next {
+            right: 2rem;
+        }
+
+        .nav-arrow.disabled {
+            opacity: 0.2;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        /* Bottom Indicators */
+        .slide-dots {
+            position: absolute;
+            bottom: 2rem;
+            display: flex;
+            gap: 0.6rem;
+            z-index: 100;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #3c3a3c;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot:hover {
+            background-color: var(--text-muted);
+        }
+
+        .dot.active {
+            background-color: var(--accent-color);
+            box-shadow: 0 0 8px var(--accent-color);
+            width: 20px;
+            border-radius: 4px;
+        }
+
+        /* Editable text focus style */
+        [contenteditable="false"] {
+            transition: outline 0.15s ease, background-color 0.15s ease;
+        }
+        [contenteditable="false"]:focus {
+            outline: 1px dashed var(--accent-color);
+            background-color: rgba(255, 255, 255, 0.02);
+            padding: 2px;
+            border-radius: 4px;
+        }
+
+        /* Print Slides (16:9 Landscape PDF Export support) */
+        @media print {
+            body {
+                overflow: visible;
+                user-select: auto;
+                background-color: #1a1a1a !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .presentation-container {
+                display: block;
+                height: auto;
+                width: 100%;
+            }
+            .slider-wrapper {
+                display: block;
+                transform: none !important;
+                transition: none !important;
+            }
+            .slide {
+                page-break-after: always;
+                page-break-inside: avoid;
+                height: 100vh !important;
+                width: 100vw !important;
+                min-width: 100% !important;
+                padding: 4rem 5rem !important;
+                box-sizing: border-box !important;
+                display: flex !important;
+                position: relative !important;
+            }
+            .nav-arrow, .slide-dots, .download-btn, .edit-toolbar, .storage-warning-banner {
+                display: none !important;
+            }
+        }
+    
+        /* Hide edit and download UI on public view-only page */
+        .edit-toolbar, .storage-warning-banner, .download-btn {
+            display: none !important;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- SVG Noise Overlay for premium texture -->
+    <svg class="noise-overlay" xmlns="http://www.w3.org/2000/svg">
+        <filter id="noiseFilter">
+            <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+        </filter>
+        <rect width="100%" height="100%" filter="url(#noiseFilter)"/>
+    </svg>
+
+    <!-- Global Storage Warning Banner -->
+    <div class="storage-warning-banner" id="warningBanner">
+        ⚠️ Atenție: Browserul blochează salvarea cache pe fișiere locale (file://). 
+        Utilizați butonul de mai jos pentru a descărca fișierul HTML editat permanent pe disk.
+        <button onclick="downloadUpdatedHTML()">Descarcă HTML Editat</button>
+    </div>
+
+    <!-- Global Saving Notification -->
+    <div class="save-notification" id="saveNotif">Modificările au fost salvate în browser!</div>
+
+    <!-- Global Editing Tools -->
+    <div class="edit-toolbar">
+        <button class="edit-btn save-btn" onclick="saveToBrowserManual()" title="Salvează textul modificat în cache-ul browserului pentru a nu le pierde la refresh">
+            💾 Salvează în Browser
+        </button>
+        <button class="edit-btn" onclick="downloadUpdatedHTML()" title="Descarcă fișierul HTML cu toate modificările tale salvate definitiv">
+            📥 Descarcă HTML Editat
+        </button>
+        <button class="edit-btn" onclick="resetToTemplate()" style="color: #ff453a;" title="Șterge modificările din browser și revine la varianta inițială">
+            🔄 Revert la Șablon
+        </button>
+    </div>
+
+    <div class="presentation-container">
+        
+        <!-- Navigation Interface -->
+        <button class="nav-arrow nav-prev disabled" id="prevBtn" aria-label="Slide-ul anterior">&larr;</button>
+        <button class="nav-arrow nav-next" id="nextBtn" aria-label="Slide-ul următor">&rarr;</button>
+
+        <div class="slide-dots" id="dotsContainer"></div>
+
+        <div class="slider-wrapper" id="sliderWrapper">
+            
+            <!-- SLIDE 1: COVER -->
+            <div class="slide slide-cover" >
+                <div class="cover-overlay"></div>
+                <div class="top-bar" style="z-index: 3;">
+                    <div class="top-tag" contenteditable="false">/ COPERTĂ — STAȚIE DE ÎNCĂRCARE PREMIUM</div>
+                    <button class="download-btn" onclick="exportToPPTX()" style="border: none; cursor: pointer;">
+                        📥 Descarcă PPTX
+                    </button>
+                </div>
+                
+                <div class="cover-content">
+                    <h1 class="cover-title" contenteditable="false">CHARGING<br>THE <span>EXPERIENCE</span></h1>
+                    <p class="cover-subtitle" contenteditable="false">Stație de încărcare electrică premium @ The Fool Arena Nibiru</p>
+                    
+                    <div class="cover-lockup">
+                        <span contenteditable="false">THE FOOL</span>
+                        <span>×</span>
+                        <span contenteditable="false">HEADLINE MANAGEMENT</span>
+                        <span>×</span>
+                        <span contenteditable="false">CADILLAC LYRIQ</span>
+                        <span>×</span>
+                        <span class="lockup-partner" contenteditable="false">[CHARGING PARTNER]</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 2: CONTEXT & LOCAȚIE -->
+            <div class="slide">
+                <div class="top-bar">
+                    <div class="top-tag" contenteditable="false">CONTEXT & LOCAȚIE</div>
+                    <button class="download-btn" onclick="exportToPPTX()" style="border: none; cursor: pointer;">
+                        📥 Descarcă PPTX
+                    </button>
+                </div>
+                
+                <div class="slide-header">
+                    <h2 class="slide-title" contenteditable="false">De la mobilitate la entertainment premium</h2>
+                    <p class="slide-subtitle" contenteditable="false">CADILLAC EXPERIENCE HUB & PUBLIC NIBIRU</p>
+                </div>
+
+                <div class="grid-split">
+                    <div class="grid-split-left">
+                        <p class="lead-text" contenteditable="false">
+                            Cadillac Lyriq va fi prezent în arenă, atrăgând un public matur, urban, cu putere mare de cumpărare. Stația completează natural acest ecosistem premium.
+                        </p>
+                        <div class="content-group">
+                            <div class="content-group-title" contenteditable="false">PUNCTE CHEIE</div>
+                            <ul class="checklist">
+                                <li contenteditable="false">Cadillac Lyriq expus pe durata întregului sezon la Nibiru</li>
+                                <li contenteditable="false">Public matur 30+, cu apetit pentru lifestyle și tehnologie</li>
+                                <li contenteditable="false">Expunere excelentă și interacțiune directă cu audiența</li>
+                                <li contenteditable="false">Campanii dedicate și lead generation activ la fața locului</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="grid-split-right">
+                        <div class="slide-image-frame">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 3: DE CE STAȚIA CONTEAZĂ -->
+            <div class="slide slide-full-bleed" >
+                <div class="cover-overlay"></div>
+                <div class="top-bar" style="z-index: 3;">
+                    <div class="top-tag" contenteditable="false">DE CE STAȚIA CONTEAZĂ</div>
+                    <button class="download-btn" onclick="exportToPPTX()" style="border: none; cursor: pointer;">
+                        📥 Descarcă PPTX
+                    </button>
+                </div>
+                
+                <div class="cover-content" style="max-width: 900px; padding-bottom: 2rem;">
+                    <h2 class="cover-title" style="font-size: 3.2rem; line-height: 1.15; margin-bottom: 2rem;" contenteditable="false">
+                        Cea mai mare întrebare după „îmi place mașina” este <span>„unde o încarc?”</span>
+                    </h2>
+                    
+                    <p class="lead-text" style="font-size: 1.35rem; border-color: var(--accent-color); margin-bottom: 2rem;" contenteditable="false">
+                        Pentru mulți cumpărători de mașini electrice, infrastructura de încărcare este partea critică din ecuația deciziei de achiziție. Stația oferită de partener devine răspunsul vizibil, concret și integrat.
+                    </p>
+
+                    <div class="content-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem;">
+                        <ul class="checklist">
+                            <li style="color: #ffffff;" contenteditable="false">Elimină anxietatea legată de autonomia EV la fața locului</li>
+                            <li style="color: #ffffff;" contenteditable="false">Arată soluții practice concrete pentru acasă sau business</li>
+                        </ul>
+                        <ul class="checklist">
+                            <li style="color: #ffffff;" contenteditable="false">Transformă interesul teoretic în conversație comercială</li>
+                            <li style="color: #ffffff;" contenteditable="false">Face experiența Cadillac mai practică, credibilă și completă</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 4: CONCEPTUL ACTIVĂRII -->
+            <div class="slide">
+                <div class="top-bar">
+                    <div class="top-tag" contenteditable="false">CONCEPTUL HUB-ULUI</div>
+                    <button class="download-btn" onclick="exportToPPTX()" style="border: none; cursor: pointer;">
+                        📥 Descarcă PPTX
+                    </button>
+                </div>
+                
+                <div class="slide-header">
+                    <h2 class="slide-title" contenteditable="false">EV Experience Point</h2>
+                    <p class="slide-subtitle" contenteditable="false">CADILLAC LYRIQ + CHARGING PARTNER HUB</p>
+                </div>
+
+                <div class="grid-split">
+                    <div class="grid-split-left">
+                        <p class="lead-text" contenteditable="false">
+                            O zonă exclusivă în cadrul The Fool Arena Nibiru unde publicul descoperă atât modelul Cadillac Lyriq, cât și soluția de încărcare recomandată.
+                        </p>
+                        <div class="content-group">
+                            <div class="content-group-title" contenteditable="false">COMPONENTE HUB</div>
+                            <ul class="checklist" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 2rem;">
+                                <li contenteditable="false">Cadillac Lyriq expus</li>
+                                <li contenteditable="false">Stație de încărcare funcțională / demo</li>
+                                <li contenteditable="false">Branding comun premium</li>
+                                <li contenteditable="false">Mecanism QR lead gen</li>
+                                <li contenteditable="false">Hostess / Brand Ambassador</li>
+                                <li contenteditable="false">Materiale informative</li>
+                                <li contenteditable="false">Zonă foto dedicată</li>
+                                <li contenteditable="false">Integrare estetică de lux</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="grid-split-right">
+                        <div class="slide-image-frame">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 5: BENEFICIU PENTRU PARTENER -->
+            <div class="slide">
+                <div class="top-bar">
+                    <div class="top-tag" contenteditable="false">BENEFICII CHEIE</div>
+                    <button class="download-btn" onclick="exportToPPTX()" style="border: none; cursor: pointer;">
+                        📥 Descarcă PPTX
+                    </button>
+                </div>
+                
+                <div class="slide-header">
+                    <h2 class="slide-title" contenteditable="false">Nu doar expunere. Demonstrație reală.</h2>
+                    <p class="slide-subtitle" contenteditable="false">BENEFICII TANGIBILE PENTRU PARTENERUL TEHNOLOGIC</p>
+                </div>
+
+                <div class="benefit-cards">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">💡</div>
+                        <div class="benefit-title" contenteditable="false">Asociere High-End</div>
+                        <div class="benefit-text" contenteditable="false">
+                            Poziționarea stației ca soluția de încărcare oficială recomandată pentru legendarul brand american Cadillac și modelul său Lyriq.
+                        </div>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <div class="benefit-icon">🎯</div>
+                        <div class="benefit-title" contenteditable="false">Generare de Lead-uri</div>
+                        <div class="benefit-text" contenteditable="false">
+                            Contact direct cu proprietari de case sau administratori de business interesați de instalarea imediată a unei soluții de încărcare.
+                        </div>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <div class="benefit-icon">📸</div>
+                        <div class="benefit-title" contenteditable="false">Conținut și PR</div>
+                        <div class="benefit-text" contenteditable="false">
+                            Cadru vizual excelent pentru producția de materiale social media și PR, arătând produsul partenerului în mediul său nativ de lux.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 6: LEAD GENERATION & COMERCIAL -->
+            <div class="slide">
+                <div class="top-bar">
+                    <div class="top-tag" contenteditable="false">LEAD GEN & ACTIVARE COMERCIALĂ</div>
+                    <button class="download-btn" onclick="exportToPPTX()" style="border: none; cursor: pointer;">
+                        📥 Descarcă PPTX
+                    </button>
+                </div>
+                
+                <div class="slide-header">
+                    <h2 class="slide-title" contenteditable="false">De la vizitator la potențial client</h2>
+                    <p class="slide-subtitle" contenteditable="false">FLUX DIGITAL & PACHET CLIENȚI CADILLAC</p>
+                </div>
+
+                <div class="grid-split">
+                    <div class="grid-split-left">
+                        <p class="lead-text" contenteditable="false">
+                            Mecanism integrat prin QR code și o ofertă dedicată care să stimuleze conversia rapidă a vizitatorilor interesați.
+                        </p>
+                        <div class="content-group">
+                            <div class="content-group-title" contenteditable="false">OFERTĂ EXCLUSIVĂ PROPUSĂ</div>
+                            <ul class="checklist">
+                                <li contenteditable="false">Audit de instalare gratuit la domiciliu pentru clienții Cadillac</li>
+                                <li contenteditable="false">Discount special de 15% pentru gama de stații inteligente premium</li>
+                                <li contenteditable="false">Instalare prioritară și servicii de consultanță EV la cheie</li>
+                                <li contenteditable="false">Colectare directă de lead-uri calificate prin scanare QR în arenă</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                        <div class="cover-overlay" style="background: rgba(26, 26, 26, 0.4); z-index: 1;"></div>
+                        <div class="vip-card-container" style="z-index: 2;">
+                            <div class="vip-card">
+                                <div class="vip-card-header">
+                                    <div class="vip-card-logo" contenteditable="false">CADILLAC CLIENT VIP</div>
+                                    <div class="vip-card-chip"></div>
+                                </div>
+                                <div class="vip-card-body">
+                                    <div class="vip-card-title" contenteditable="false">EV CHARGING PACK</div>
+                                    <div class="vip-card-offer" contenteditable="false">Audit Gratuit + 15% Smart Charger Discount</div>
+                                </div>
+                                <div class="vip-card-footer">
+                                    <div class="vip-card-holder" contenteditable="false">RECOMANDAT CADILLAC LYRIQ</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 7: CONȚINUT & COMUNICARE -->
+            <div class="slide">
+                <div class="top-bar">
+                    <div class="top-tag" contenteditable="false">PROMOVARE & MEDIA</div>
+                    <button class="download-btn" onclick="exportToPPTX()" style="border: none; cursor: pointer;">
+                        📥 Descarcă PPTX
+                    </button>
+                </div>
+                
+                <div class="slide-header">
+                    <h2 class="slide-title" contenteditable="false">Charging stories: EV explained by entertainers</h2>
+                    <p class="slide-subtitle" contenteditable="false">CAMPANIE DIGITALĂ ȘI FORMAT DE COMEDIE</p>
+                </div>
+
+                <div class="grid-split" style="grid-template-columns: 1fr 1.2fr;">
+                    <div class="grid-split-left">
+                        <p class="lead-text" contenteditable="false">
+                            Artiștii Headline transformă subiectul tehnic al încărcării electrice într-un conținut online ușor de înțeles, memorabil și viral.
+                        </p>
+                        <div class="content-group">
+                            <div class="content-group-title" contenteditable="false">FORMATE DE CONȚINUT</div>
+                            <ul class="checklist">
+                                <li contenteditable="false">Reels & Stories cu Cadillac Lyriq conectat la stația partenerului</li>
+                                <li contenteditable="false">„Cât durează încărcarea?” — scheci umoristic cu Dan Frânculescu</li>
+                                <li contenteditable="false">„Stația de acasă explicată simplu” — Nelu Cortea</li>
+                                <li contenteditable="false">„Unde o bagi în priză?” — mituri urbane EV demontate de Bordea</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="grid-split-right">
+                        <div class="social-mockups">
+                            <div class="mockup-card">
+                                <div class="mockup-header">
+                                    <div class="mockup-avatar"></div>
+                                    <div class="mockup-user-info">
+                                        <div class="mockup-username" contenteditable="false">@cortea</div>
+                                        <div class="mockup-location" contenteditable="false">The Fool Arena</div>
+                                    </div>
+                                </div>
+                                <div class="mockup-body" contenteditable="false">
+                                    "Când ești pe scenă dar mașina ta se încarcă singură la stație. Smart play!"
+                                </div>
+                                <div class="mockup-footer">
+                                    <span>❤️ 4.2k</span>
+                                    <span>💬 182</span>
+                                </div>
+                            </div>
+                            
+                            <div class="mockup-card">
+                                <div class="mockup-header">
+                                    <div class="mockup-avatar"></div>
+                                    <div class="mockup-user-info">
+                                        <div class="mockup-username" contenteditable="false">@thefool</div>
+                                        <div class="mockup-location" contenteditable="false">Nibiru Hub</div>
+                                    </div>
+                                </div>
+                                <div class="mockup-body" contenteditable="false">
+                                    "Cum arată soluția completă de mobilitate electrică în Cadillac Hub? Simplu: Design & Power."
+                                </div>
+                                <div class="mockup-footer">
+                                    <span>❤️ 5.8k</span>
+                                    <span>💬 245</span>
+                                </div>
+                            </div>
+                            
+                            <div class="mockup-card">
+                                <div class="mockup-header">
+                                    <div class="mockup-avatar"></div>
+                                    <div class="mockup-user-info">
+                                        <div class="mockup-username" contenteditable="false">@danfranculescu</div>
+                                        <div class="mockup-location" contenteditable="false">The Fool Arena</div>
+                                    </div>
+                                </div>
+                                <div class="mockup-body" contenteditable="false">
+                                    "Explicăm încărcarea acasă fără să avem nevoie de cursuri de fizică. Doar tehnologie curată."
+                                </div>
+                                <div class="mockup-footer">
+                                    <span>❤️ 3.9k</span>
+                                    <span>💬 98</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 8: PACHETE DE PARTENERIAT -->
+            <div class="slide">
+                <div class="top-bar">
+                    <div class="top-tag" contenteditable="false">OPȚIUNI DE ASOCIERE</div>
+                    <button class="download-btn" onclick="exportToPPTX()" style="border: none; cursor: pointer;">
+                        📥 Descarcă PPTX
+                    </button>
+                </div>
+                
+                <div class="slide-header">
+                    <h2 class="slide-title" contenteditable="false">Structură flexibilă de colaborare</h2>
+                    <p class="slide-subtitle" contenteditable="false">PACHETE DE COLABORARE ȘI VALORI DE INVESTIȚIE</p>
+                </div>
+
+                <div class="packages-container">
+                    <!-- Package 1 -->
+                    <div class="package-card">
+                        <div>
+                            <div class="package-level">LEVEL 01</div>
+                            <h3 class="package-title" contenteditable="false">Presence Partner</h3>
+                            <ul class="package-features">
+                                <li contenteditable="false">Stație de încărcare în Cadillac Hub</li>
+                                <li contenteditable="false">Branding fizic la locație</li>
+                                <li contenteditable="false">Sistem de colectare lead-uri QR</li>
+                                <li contenteditable="false">Mențiune în comunicarea generală</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Package 2 -->
+                    <div class="package-card highlight">
+                        <div>
+                            <div class="package-level">LEVEL 02</div>
+                            <h3 class="package-title" contenteditable="false">Experience Partner</h3>
+                            <ul class="package-features">
+                                <li contenteditable="false">Tot ce include Presence Partner</li>
+                                <li contenteditable="false">Campanie dedicată Social Media</li>
+                                <li contenteditable="false">1x format de conținut cu artiști</li>
+                                <li contenteditable="false">Branding digital pe paginile HLM</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Package 3 -->
+                    <div class="package-card">
+                        <div>
+                            <div class="package-level">LEVEL 03</div>
+                            <h3 class="package-title" contenteditable="false">Strategic Partner</h3>
+                            <ul class="package-features">
+                                <li contenteditable="false">Prezență completă & exclusivitate pe categorie</li>
+                                <li contenteditable="false">Campanie extinsă cu artiștii de top HLM</li>
+                                <li contenteditable="false">Eveniment exclusiv Private EV Night</li>
+                                <li contenteditable="false">Pachet comercial parteneriat Cadillac</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 9: NEXT STEP -->
+            <div class="slide">
+                <div class="top-bar">
+                    <div class="top-tag" contenteditable="false">PAȘI URMĂTORI</div>
+                    <button class="download-btn" onclick="exportToPPTX()" style="border: none; cursor: pointer;">
+                        📥 Descarcă PPTX
+                    </button>
+                </div>
+                
+                <div class="slide-header" style="border-bottom-color: rgba(255,255,255,0.05); z-index: 2;">
+                    <h2 class="slide-title" contenteditable="false">Let’s charge the experience</h2>
+                    <p class="slide-subtitle" contenteditable="false">CONTACT ȘI CALENDAR DE IMPLEMENTARE</p>
+                </div>
+
+                <div class="grid-split" style="height: calc(100% - 160px); z-index: 2;">
+                    <div class="grid-split-left">
+                        <div class="content-group">
+                            <div class="content-group-title" contenteditable="false">CALENDAR IMPLEMENTARE</div>
+                            <ul class="checklist">
+                                <li contenteditable="false"><strong>Pasul 01:</strong> Stabilirea configurației tehnice a stației din arenă</li>
+                                <li contenteditable="false"><strong>Pasul 02:</strong> Validarea amplasamentului în Cadillac Experience Hub</li>
+                                <li contenteditable="false"><strong>Pasul 03:</strong> Alegerea pachetului de parteneriat și beneficiilor conexe</li>
+                                <li contenteditable="false"><strong>Pasul 04:</strong> Producția materialelor media și branding fizic</li>
+                                <li contenteditable="false"><strong>Pasul 05:</strong> Lansarea oficială și demersurile de comunicare</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="grid-split-right" style="justify-content: flex-end; align-items: stretch; height: 100%;">
+                        <div class="eco-card" style="background-color: rgba(38, 37, 38, 0.95); border: 1px solid var(--card-border); border-radius: 8px; width: 100%; max-width: 440px; display: flex; flex-direction: column; justify-content: space-between; padding: 2.2rem; backdrop-filter: blur(10px);">
+                            <div>
+                                <div class="slide-title" style="font-size: 1.8rem; color: var(--accent-color); margin-bottom: 1.2rem;" contenteditable="false">VĂ MULȚUMIM!</div>
+                                <div style="height: 1px; background-color: var(--accent-color); width: 100%; margin-bottom: 1.8rem; opacity: 0.3;"></div>
+                                
+                                <div class="content-group" style="margin-bottom: 1.5rem;">
+                                    <div class="contact-name" style="font-family: var(--font-mono); font-size: 1rem; color: #ffffff; font-weight: 700; margin-bottom: 0.25rem;" contenteditable="false">CĂLIN CREȚU</div>
+                                    <div class="contact-role" style="font-size: 0.85rem; color: var(--text-muted); font-style: italic; margin-bottom: 0.4rem;" contenteditable="false">CEO Headline Management</div>
+                                    <a class="contact-email" href="mailto:calin@headliners.ro" style="font-family: var(--font-mono); font-size: 0.9rem; color: var(--accent-color); text-decoration: none;" contenteditable="false">calin@headliners.ro</a>
+                                </div>
+
+                                <div class="content-group" style="margin-bottom: 1rem;">
+                                    <div class="contact-name" style="font-family: var(--font-mono); font-size: 1rem; color: #ffffff; font-weight: 700; margin-bottom: 0.25rem;" contenteditable="false">ELIZA RADU</div>
+                                    <div class="contact-role" style="font-size: 0.85rem; color: var(--text-muted); font-style: italic; margin-bottom: 0.4rem;" contenteditable="false">Project Manager</div>
+                                    <a class="contact-email" href="mailto:eliza@headliners.ro" style="font-family: var(--font-mono); font-size: 0.9rem; color: var(--accent-color); text-decoration: none;" contenteditable="false">eliza@headliners.ro</a>
+                                </div>
+                            </div>
+                            
+                            <div style="margin-top: auto; display: flex; align-items: center; justify-content: flex-start; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.05);">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Presentation Navigation Script -->
+    <script>
+        const sliderWrapper = document.getElementById('sliderWrapper');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const dotsContainer = document.getElementById('dotsContainer');
+
+        let currentSlide = 0;
+        const totalSlides = 9;
+
+        // Create Navigation Dots
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if (i === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => goToSlide(i));
+            dotsContainer.appendChild(dot);
+        }
+
+        const dots = document.querySelectorAll('.dot');
+
+        function updateNav() {
+            // Update Wrapper Position
+            sliderWrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            // Update Arrows
+            if (currentSlide === 0) {
+                prevBtn.classList.add('disabled');
+            } else {
+                prevBtn.classList.remove('disabled');
+            }
+
+            if (currentSlide === totalSlides - 1) {
+                nextBtn.classList.add('disabled');
+            } else {
+                nextBtn.classList.remove('disabled');
+            }
+
+            // Update Dots
+            dots.forEach((dot, index) => {
+                if (index === currentSlide) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateNav();
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateNav();
+            }
+        }
+
+        // Previous Slide
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateNav();
+            }
+        }
+
+        // Click Event Handlers
+        nextBtn.addEventListener('click', nextSlide);
+        prevBtn.addEventListener('click', prevSlide);
+
+        // Keyboard Navigation Support
+        document.addEventListener('keydown', (e) => {
+            // Ignore navigation when typing in editable elements
+            if (e.target.isContentEditable || e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+                return;
+            }
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        // ----------------------------------------------------
+        // LOCAL STORAGE & EDIT RETENTION SCRIPT
+        // ----------------------------------------------------
+        const saveKey = 'ev_presentation_html_saves';
+        const saveNotif = document.getElementById('saveNotif');
+        const warningBanner = document.getElementById('warningBanner');
+
+        // Automatically load saved edits on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            restoreFromBrowser();
+        });
+
+        // Check if localStorage is supported and accessible
+        function isStorageAvailable() {
+            try {
+                localStorage.setItem('__test_storage__', 'test');
+                localStorage.removeItem('__test_storage__');
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        // Save current HTML structure of sliderWrapper to localStorage
+        function saveToBrowser(showNotification = false) {
+            if (!isStorageAvailable()) {
+                console.warn("localStorage is not available/blocked (file:// origin security limits).");
+                warningBanner.style.display = 'block';
+                return false;
+            }
+
+            try {
+                localStorage.setItem(saveKey, sliderWrapper.innerHTML);
+                
+                if (showNotification) {
+                    saveNotif.style.display = 'block';
+                    setTimeout(() => {
+                        saveNotif.style.display = 'none';
+                    }, 2500);
+                }
+                return true;
+            } catch (e) {
+                console.error("Failed to save to localStorage:", e);
+                warningBanner.style.display = 'block';
+                return false;
+            }
+        }
+
+        function saveToBrowserManual() {
+            saveToBrowser(true);
+        }
+
+        // Restore HTML structure from localStorage
+        function restoreFromBrowser() {
+            if (!isStorageAvailable()) {
+                console.log("localStorage is blocked or restricted on file:// origin. Skipping automatic restore.");
+                return;
+            }
+
+            try {
+                const savedData = localStorage.getItem(saveKey);
+                if (savedData) {
+                    sliderWrapper.innerHTML = savedData;
+                    
+                    // Trigger transition reset to current slide
+                    sliderWrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
+                    
+                    console.log("Edits restored from localStorage successfully.");
+                }
+            } catch (e) {
+                console.error("Failed to restore from localStorage:", e);
+            }
+        }
+
+        // Reset to initial HTML structure
+        function resetToTemplate() {
+            if (confirm("Ești sigur că vrei să ștergi toate modificările din browser și să revii la șablonul inițial?")) {
+                if (isStorageAvailable()) {
+                    localStorage.removeItem(saveKey);
+                }
+                window.location.reload();
+            }
+        }
+
+        // Download currently modified DOM as an editable HTML file
+        function downloadUpdatedHTML() {
+            // Force save current edits first
+            saveToBrowser(false);
+
+            // Clone the entire document to make modifications before download
+            const docClone = document.documentElement.cloneNode(true);
+            
+            // Remove warnings in the downloaded copy since it resets
+            const warning = docClone.querySelector('#warningBanner');
+            if (warning) warning.style.display = 'none';
+            
+            // In the downloaded file, reset active slides and classes to initial state (slide 0)
+            const wrapper = docClone.querySelector('#sliderWrapper');
+            if (wrapper) wrapper.style.transform = 'translateX(0%)';
+            
+            // Reset active dots
+            const dots = docClone.querySelectorAll('.dot');
+            dots.forEach((dot, idx) => {
+                if (idx === 0) dot.classList.add('active');
+                else dot.classList.remove('active');
+            });
+            
+            // Remove navigation disabled state for next button, set disabled for prev
+            const prev = docClone.querySelector('#prevBtn');
+            const next = docClone.querySelector('#nextBtn');
+            if (prev) prev.classList.add('disabled');
+            if (next) next.classList.remove('disabled');
+
+            // Generate clean Blob and trigger download
+            const htmlString = docClone.outerHTML;
+            const blob = new Blob([htmlString], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'parteneriat_incarcare_ev_salvat.html';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        // Bind auto-save to every keystroke (input event) inside contenteditable elements
+        sliderWrapper.addEventListener('input', (e) => {
+            if (e.target.isContentEditable) {
+                saveToBrowser(false); // Save silently in background on every keypress
+            }
+        });
+
+        // Also save when focus is lost (blur/focusout)
+        sliderWrapper.addEventListener('focusout', (e) => {
+            if (e.target.isContentEditable) {
+                saveToBrowser(false); // Save silently in background on blur
+            }
+        });
+
+        // ----------------------------------------------------
+        // CLIENT-SIDE POWERPOINT EXPORT (PptxGenJS)
+        const IMAGE_DATA = {};
+
+        // ----------------------------------------------------
+        function exportToPPTX() {
+            if (typeof PptxGenJS === 'undefined') {
+                alert("Biblioteca de export PowerPoint se încarcă sau este blocată. Vă rugăm să reîncercați sau să verificați conexiunea la internet.");
+                return;
+            }
+
+            // Save any pending edits
+            saveToBrowser(false);
+
+            try {
+                let pptx = new PptxGenJS();
+                pptx.layout = 'LAYOUT_169';
+
+                // Constants based on HLM & Cadillac luxury theme variables
+                const BG_HEX = '1A1A1A';           // #1a1a1a
+                const ACCENT_HEX = 'F1E912';       // #f1e912
+                const CARD_BG_HEX = '262526';      // #262526
+                const CARD_BORDER_HEX = '3C3A3C';  // #3c3a3c
+                const TEXT_MUTED_HEX = '8E8E93';   // #8e8e93
+                const TEXT_LIGHT_HEX = 'F4F4F7';   // #f4f4f7
+
+                const slidesDom = document.querySelectorAll('.slide');
+
+                // Image Helper to bypass CORS when standalone base64 is available
+                function addSlideImage(slide, key, path, opts) {
+                    if (typeof IMAGE_DATA !== 'undefined' && IMAGE_DATA[key] && IMAGE_DATA[key].startsWith('data:')) {
+                        slide.addImage(Object.assign({ data: IMAGE_DATA[key] }, opts));
+                    } else {
+                        // Fallback to relative path, catch CORS errors
+                        try {
+                            slide.addImage(Object.assign({ path: path }, opts));
+                        } catch (e) {
+                            console.warn("Failed to add image due to CORS or load error:", path, e);
+                        }
+                    }
+                }
+
+                // SLIDE 1: COVER
+                {
+                    let slide = pptx.addSlide();
+                    slide.background = { color: BG_HEX };
+                    
+                    // Add cover hero image
+                    
+                    // Semi-transparent overlay rectangle
+                    slide.addShape(pptx.shapes.RECTANGLE, { 
+                        x: 0, y: 0, w: 13.333, h: 7.5, 
+                        fill: { color: BG_HEX, transparency: 50 },
+                        line: { type: 'none' }
+                    });
+
+                    let dom = slidesDom[0];
+                    let tag = dom.querySelector('.top-tag').innerText;
+                    let title = dom.querySelector('.cover-title').innerText;
+                    let subtitle = dom.querySelector('.cover-subtitle').innerText;
+                    let lockup = dom.querySelector('.cover-lockup').innerText;
+
+                    slide.addText(tag, { x: 0.8, y: 0.4, w: 11.7, h: 0.3, fontFace: 'Outfit', fontSize: 10, color: ACCENT_HEX, bold: true });
+                    slide.addText(title, { x: 0.8, y: 3.6, w: 11.0, h: 0.8, fontFace: 'Outfit', fontSize: 44, color: 'FFFFFF', bold: true });
+                    slide.addText(subtitle, { x: 0.8, y: 4.5, w: 11.0, h: 0.4, fontFace: 'Arial', fontSize: 18, color: TEXT_LIGHT_HEX });
+                    slide.addText(lockup, { x: 0.8, y: 5.8, w: 11.0, h: 0.4, fontFace: 'Consolas', fontSize: 10.5, color: 'FFFFFF', bold: true });
+                }
+
+                // Helper to add standard slide header
+                function addSlideHeaderHelper(slide, dom) {
+                    let tag = dom.querySelector('.top-tag').innerText;
+                    let title = dom.querySelector('.slide-title').innerText;
+                    let subtitle = dom.querySelector('.slide-subtitle').innerText;
+
+                    slide.addText(tag, { x: 0.8, y: 0.4, w: 11.7, h: 0.3, fontFace: 'Consolas', fontSize: 10, color: ACCENT_HEX, bold: true });
+                    
+                    // Yellow line
+                    slide.addShape(pptx.shapes.RECTANGLE, { 
+                        x: 0.8, y: 0.75, w: 11.733, h: 0.015, 
+                        fill: { color: ACCENT_HEX },
+                        line: { type: 'none' }
+                    });
+
+                    slide.addText(title, { x: 0.8, y: 0.88, w: 11.7, h: 0.65, fontFace: 'Outfit', fontSize: 26, color: 'FFFFFF', bold: true });
+                    slide.addText(subtitle, { x: 0.8, y: 1.5, w: 11.7, h: 0.3, fontFace: 'Consolas', fontSize: 10.5, color: TEXT_MUTED_HEX });
+                }
+
+                // SLIDE 2: CONTEXT & LOCAȚIE
+                {
+                    let slide = pptx.addSlide();
+                    slide.background = { color: BG_HEX };
+                    
+                    let dom = slidesDom[1];
+                    addSlideHeaderHelper(slide, dom);
+
+                    let lead = dom.querySelector('.lead-text').innerText;
+                    let list = Array.from(dom.querySelectorAll('.checklist li')).map(li => "• " + li.innerText).join('\n');
+
+                    // Text column
+                    slide.addText(lead, { x: 0.8, y: 1.9, w: 5.0, h: 1.5, fontFace: 'Arial', fontSize: 13.5, color: 'FFFFFF', italic: true });
+                    slide.addText("PUNCTE CHEIE", { x: 0.8, y: 3.5, w: 5.0, h: 0.3, fontFace: 'Consolas', fontSize: 12, color: ACCENT_HEX, bold: true });
+                    slide.addText(list, { x: 0.8, y: 3.9, w: 5.0, h: 2.5, fontFace: 'Arial', fontSize: 11, color: TEXT_LIGHT_HEX, lineSpacing: 16 });
+
+                    // Vertical separator
+                    slide.addShape(pptx.shapes.RECTANGLE, { x: 6.3, y: 1.8, w: 0.015, h: 4.8, fill: { color: CARD_BORDER_HEX }, line: { type: 'none' } });
+
+                    // Image
+                    slide.addShape(pptx.shapes.ROUNDED_RECTANGLE, { x: 6.8, y: 2.2, w: 5.7, h: 3.8, fill: { type: 'none' }, line: { color: CARD_BORDER_HEX, width: 1 } });
+                    
+                    slide.addText("VEDERE AERIANĂ THE FOOL ARENA NIBIRU", { x: 6.8, y: 6.2, w: 5.7, h: 0.3, fontFace: 'Consolas', fontSize: 9.5, color: ACCENT_HEX, bold: true, align: 'center' });
+                }
+
+                // SLIDE 3: DE CE STAȚIA CONTEAZĂ (Full Bleed Close-Up Image)
+                {
+                    let slide = pptx.addSlide();
+                    slide.background = { color: BG_HEX };
+
+                    
+                    // Dark overlay on left
+                    slide.addShape(pptx.shapes.RECTANGLE, { 
+                        x: 0, y: 0, w: 7.5, h: 7.5, 
+                        fill: { color: BG_HEX, transparency: 25 },
+                        line: { type: 'none' }
+                    });
+
+                    let dom = slidesDom[2];
+                    let tag = dom.querySelector('.top-tag').innerText;
+                    let title = dom.querySelector('.cover-title').innerText;
+                    let desc = dom.querySelector('.lead-text').innerText;
+                    let list = Array.from(dom.querySelectorAll('.checklist li')).map(li => "• " + li.innerText).join('\n');
+
+                    slide.addText(tag, { x: 0.8, y: 0.4, w: 11.7, h: 0.3, fontFace: 'Consolas', fontSize: 10, color: ACCENT_HEX, bold: true });
+                    slide.addText(title, { x: 0.8, y: 1.8, w: 6.0, h: 1.2, fontFace: 'Outfit', fontSize: 30, color: 'FFFFFF', bold: true });
+                    slide.addText(desc, { x: 0.8, y: 3.2, w: 6.0, h: 1.5, fontFace: 'Arial', fontSize: 12, color: TEXT_LIGHT_HEX, lineSpacing: 16 });
+                    slide.addText(list, { x: 0.8, y: 4.9, w: 6.0, h: 2.0, fontFace: 'Arial', fontSize: 11, color: TEXT_LIGHT_HEX, lineSpacing: 14 });
+                }
+
+                // SLIDE 4: CONCEPTUL ACTIVĂRII (EV Experience Point)
+                {
+                    let slide = pptx.addSlide();
+                    slide.background = { color: BG_HEX };
+
+                    let dom = slidesDom[3];
+                    addSlideHeaderHelper(slide, dom);
+
+                    let lead = dom.querySelector('.lead-text').innerText;
+                    let list = Array.from(dom.querySelectorAll('.checklist li')).map(li => "• " + li.innerText).join('\n');
+
+                    slide.addText(lead, { x: 0.8, y: 1.9, w: 5.0, h: 1.5, fontFace: 'Arial', fontSize: 13, color: 'FFFFFF', italic: true });
+                    slide.addText("COMPONENTE HUB", { x: 0.8, y: 3.5, w: 5.0, h: 0.3, fontFace: 'Consolas', fontSize: 12, color: ACCENT_HEX, bold: true });
+                    slide.addText(list, { x: 0.8, y: 3.9, w: 5.0, h: 2.5, fontFace: 'Arial', fontSize: 10.5, color: TEXT_LIGHT_HEX, lineSpacing: 16 });
+
+                    slide.addShape(pptx.shapes.RECTANGLE, { x: 6.3, y: 1.8, w: 0.015, h: 4.8, fill: { color: CARD_BORDER_HEX }, line: { type: 'none' } });
+
+                    slide.addShape(pptx.shapes.ROUNDED_RECTANGLE, { x: 6.8, y: 2.2, w: 5.7, h: 3.8, fill: { type: 'none' }, line: { color: CARD_BORDER_HEX, width: 1 } });
+                    
+                    slide.addText("CADILLAC EXPERIENCE HUB INFO POINT", { x: 6.8, y: 6.2, w: 5.7, h: 0.3, fontFace: 'Consolas', fontSize: 9.5, color: ACCENT_HEX, bold: true, align: 'center' });
+                }
+
+                // SLIDE 5: BENEFICIU PENTRU PARTENER (3 Cards Grid)
+                {
+                    let slide = pptx.addSlide();
+                    slide.background = { color: BG_HEX };
+
+                    let dom = slidesDom[4];
+                    addSlideHeaderHelper(slide, dom);
+
+                    let cards = dom.querySelectorAll('.benefit-card');
+                    let card_w = 3.64;
+                    let card_h = 4.3;
+                    let gap = 0.4;
+
+                    cards.forEach((card, idx) => {
+                        let card_x = 0.8 + idx * (card_w + gap);
+                        let icon = card.querySelector('.benefit-icon').innerText;
+                        let title = card.querySelector('.benefit-title').innerText;
+                        let text = card.querySelector('.benefit-text').innerText;
+
+                        // Draw card box
+                        slide.addShape(pptx.shapes.ROUNDED_RECTANGLE, { 
+                            x: card_x, y: 2.2, w: card_w, h: card_h, 
+                            fill: { color: CARD_BG_HEX }, 
+                            line: { color: CARD_BORDER_HEX, width: 1 } 
+                        });
+
+                        slide.addText(icon, { x: card_x + 0.3, y: 2.5, w: card_w - 0.6, h: 0.5, fontSize: 24 });
+                        slide.addText(title.toUpperCase(), { x: card_x + 0.3, y: 3.1, w: card_w - 0.6, h: 0.4, fontFace: 'Outfit', fontSize: 15, color: 'FFFFFF', bold: true });
+                        slide.addText(text, { x: card_x + 0.3, y: 3.6, w: card_w - 0.6, h: 2.5, fontFace: 'Arial', fontSize: 10.5, color: TEXT_LIGHT_HEX, lineSpacing: 14 });
+                    });
+                }
+
+                // SLIDE 6: LEAD GENERATION & COMERCIAL (Split Layout with VIP Card)
+                {
+                    let slide = pptx.addSlide();
+                    slide.background = { color: BG_HEX };
+
+                    let dom = slidesDom[5];
+                    addSlideHeaderHelper(slide, dom);
+
+                    let lead = dom.querySelector('.lead-text').innerText;
+                    let list = Array.from(dom.querySelectorAll('.checklist li')).map(li => "• " + li.innerText).join('\n');
+
+                    slide.addText(lead, { x: 0.8, y: 1.9, w: 5.0, h: 1.5, fontFace: 'Arial', fontSize: 12, color: 'FFFFFF', italic: true });
+                    slide.addText("OFERTĂ EXCLUSIVĂ PROPUSĂ", { x: 0.8, y: 3.5, w: 5.0, h: 0.3, fontFace: 'Consolas', fontSize: 12, color: ACCENT_HEX, bold: true });
+                    slide.addText(list, { x: 0.8, y: 3.9, w: 5.0, h: 2.5, fontFace: 'Arial', fontSize: 10.5, color: TEXT_LIGHT_HEX, lineSpacing: 16 });
+
+                    slide.addShape(pptx.shapes.RECTANGLE, { x: 6.3, y: 1.8, w: 0.015, h: 4.8, fill: { color: CARD_BORDER_HEX }, line: { type: 'none' } });
+
+                    // Right Image
+                    slide.addShape(pptx.shapes.ROUNDED_RECTANGLE, { x: 6.8, y: 2.2, w: 5.7, h: 3.8, fill: { type: 'none' }, line: { color: CARD_BORDER_HEX, width: 1 } });
+
+                    // VIP Card graphic
+                    let card_x = 7.5;
+                    let card_y = 2.8;
+                    let card_w = 4.3;
+                    let card_h = 2.6;
+
+                    let vip = dom.querySelector('.vip-card');
+                    let vipLogo = vip.querySelector('.vip-card-logo').innerText;
+                    let vipTitle = vip.querySelector('.vip-card-title').innerText;
+                    let vipOffer = vip.querySelector('.vip-card-offer').innerText;
+                    let vipHolder = vip.querySelector('.vip-card-holder').innerText;
+
+                    slide.addShape(pptx.shapes.ROUNDED_RECTANGLE, { 
+                        x: card_x, y: card_y, w: card_w, h: card_h, 
+                        fill: { color: CARD_BG_HEX }, 
+                        line: { color: ACCENT_HEX, width: 1.5 } 
+                    });
+
+                    slide.addText(vipLogo, { x: card_x + 0.25, y: card_y + 0.25, w: card_w - 0.5, h: 0.3, fontFace: 'Consolas', fontSize: 9.5, color: TEXT_MUTED_HEX });
+                    slide.addText(vipTitle, { x: card_x + 0.25, y: card_y + 0.8, w: card_w - 0.5, h: 0.4, fontFace: 'Consolas', fontSize: 13, color: 'FFFFFF', bold: true });
+                    slide.addText(vipOffer, { x: card_x + 0.25, y: card_y + 1.25, w: card_w - 0.5, h: 0.3, fontFace: 'Arial', fontSize: 9.5, color: ACCENT_HEX });
+                    slide.addText(vipHolder, { x: card_x + 0.25, y: card_y + 2.1, w: card_w - 0.5, h: 0.3, fontFace: 'Consolas', fontSize: 7.5, color: TEXT_MUTED_HEX });
+                }
+
+                // SLIDE 7: CONȚINUT & COMUNICARE (Social Mockups Layout)
+                {
+                    let slide = pptx.addSlide();
+                    slide.background = { color: BG_HEX };
+
+                    let dom = slidesDom[6];
+                    addSlideHeaderHelper(slide, dom);
+
+                    let lead = dom.querySelector('.lead-text').innerText;
+                    let list = Array.from(dom.querySelectorAll('.checklist li')).map(li => "• " + li.innerText).join('\n');
+
+                    slide.addText(lead, { x: 0.8, y: 1.9, w: 4.6, h: 1.5, fontFace: 'Arial', fontSize: 12.5, color: 'FFFFFF', italic: true });
+                    slide.addText("FORMATE DE CONȚINUT", { x: 0.8, y: 3.5, w: 4.6, h: 0.3, fontFace: 'Consolas', fontSize: 12, color: ACCENT_HEX, bold: true });
+                    slide.addText(list, { x: 0.8, y: 3.9, w: 4.6, h: 2.5, fontFace: 'Arial', fontSize: 10.5, color: TEXT_LIGHT_HEX, lineSpacing: 16 });
+
+                    // 3 Social Cards
+                    let cards = dom.querySelectorAll('.mockup-card');
+                    let card_w = 2.25;
+                    let card_h = 3.8;
+                    let gap = 0.25;
+
+                    cards.forEach((card, idx) => {
+                        let card_x = 5.8 + idx * (card_w + gap);
+                        let user = card.querySelector('.mockup-username').innerText;
+                        let loc = card.querySelector('.mockup-location').innerText;
+                        let text = card.querySelector('.mockup-body').innerText;
+                        let footer = card.querySelector('.mockup-footer').innerText;
+
+                        slide.addShape(pptx.shapes.ROUNDED_RECTANGLE, { 
+                            x: card_x, y: 2.2, w: card_w, h: card_h, 
+                            fill: { color: CARD_BG_HEX }, 
+                            line: { color: CARD_BORDER_HEX, width: 1 } 
+                        });
+
+                        slide.addText(user, { x: card_x + 0.15, y: 2.4, w: card_w - 0.3, h: 0.3, fontFace: 'Outfit', fontSize: 9.5, color: 'FFFFFF', bold: true });
+                        slide.addText(loc, { x: card_x + 0.15, y: 2.7, w: card_w - 0.3, h: 0.2, fontFace: 'Arial', fontSize: 7.5, color: TEXT_MUTED_HEX });
+                        slide.addText('"' + text + '"', { x: card_x + 0.15, y: 3.0, w: card_w - 0.3, h: 1.5, fontFace: 'Arial', fontSize: 9, color: TEXT_LIGHT_HEX, italic: true, lineSpacing: 12 });
+                        slide.addText(footer, { x: card_x + 0.15, y: 5.5, w: card_w - 0.3, h: 0.3, fontFace: 'Consolas', fontSize: 8, color: ACCENT_HEX });
+                    });
+                }
+
+                // SLIDE 8: PACHETE DE PARTENERIAT (3 Pricing Cards)
+                {
+                    let slide = pptx.addSlide();
+                    slide.background = { color: BG_HEX };
+
+                    let dom = slidesDom[7];
+                    addSlideHeaderHelper(slide, dom);
+
+                    let cards = dom.querySelectorAll('.package-card');
+                    let card_w = 3.64;
+                    let card_h = 4.3;
+                    let gap = 0.4;
+
+                    cards.forEach((card, idx) => {
+                        let card_x = 0.8 + idx * (card_w + gap);
+                        let lvl = card.querySelector('.package-level').innerText;
+                        let name = card.querySelector('.package-title').innerText;
+                        let features = Array.from(card.querySelectorAll('.package-features li')).map(li => "• " + li.innerText).join('\n');
+
+                        let isHighlight = card.classList.contains('highlight');
+                        let border_c = isHighlight ? ACCENT_HEX : CARD_BORDER_HEX;
+                        let border_w = isHighlight ? 1.5 : 1.0;
+
+                        slide.addShape(pptx.shapes.ROUNDED_RECTANGLE, { 
+                            x: card_x, y: 2.2, w: card_w, h: card_h, 
+                            fill: { color: CARD_BG_HEX }, 
+                            line: { color: border_c, width: border_w } 
+                        });
+
+                        slide.addText(lvl, { x: card_x + 0.25, y: 2.5, w: card_w - 0.5, h: 0.3, fontFace: 'Consolas', fontSize: 9.5, color: TEXT_MUTED_HEX });
+                        slide.addText(name, { x: card_x + 0.25, y: 2.8, w: card_w - 0.5, h: 0.4, fontFace: 'Outfit', fontSize: 16, color: 'FFFFFF', bold: true });
+                        slide.addText(features, { x: card_x + 0.25, y: 3.4, w: card_w - 0.5, h: 2.8, fontFace: 'Arial', fontSize: 10, color: TEXT_LIGHT_HEX, lineSpacing: 16 });
+                    });
+                }
+
+                // SLIDE 9: NEXT STEP (Solid Background / Calendar & Contact Panel)
+                {
+                    let slide = pptx.addSlide();
+                    slide.background = { color: BG_HEX };
+
+                    let dom = slidesDom[8];
+                    addSlideHeaderHelper(slide, dom);
+
+                    let calendarTitle = dom.querySelector('.content-group-title').innerText;
+                    let calendarSteps = Array.from(dom.querySelectorAll('.checklist li')).map(li => li.innerText).join('\n\n');
+
+                    slide.addText(calendarTitle, { x: 0.8, y: 1.9, w: 6.0, h: 0.4, fontFace: 'Consolas', fontSize: 12, color: ACCENT_HEX, bold: true });
+                    slide.addText(calendarSteps, { x: 0.8, y: 2.4, w: 6.0, h: 4.0, fontFace: 'Arial', fontSize: 10.5, color: TEXT_LIGHT_HEX });
+
+                    // Right Panel Contact Card
+                    let panel_x = 7.8;
+                    let panel_y = 1.9;
+                    let panel_w = 4.7;
+                    let panel_h = 4.6;
+
+                    slide.addShape(pptx.shapes.ROUNDED_RECTANGLE, { 
+                        x: panel_x, y: panel_y, w: panel_w, h: panel_h, 
+                        fill: { color: CARD_BG_HEX }, 
+                        line: { color: CARD_BORDER_HEX, width: 1 } 
+                    });
+
+                    let contactCard = dom.querySelector('.eco-card');
+                    let contactTitle = contactCard.querySelector('.slide-title').innerText;
+                    
+                    slide.addText(contactTitle, { x: panel_x + 0.4, y: panel_y + 0.4, w: panel_w - 0.8, h: 0.5, fontFace: 'Outfit', fontSize: 20, color: ACCENT_HEX, bold: true });
+                    
+                    // Yellow divider inside card
+                    slide.addShape(pptx.shapes.RECTANGLE, { 
+                        x: panel_x + 0.4, y: panel_y + 0.9, w: panel_w - 0.8, h: 0.015, 
+                        fill: { color: ACCENT_HEX },
+                        line: { type: 'none' }
+                    });
+
+                    // Extract contact info using robust class selectors
+                    let names = contactCard.querySelectorAll('.contact-name');
+                    let roles = contactCard.querySelectorAll('.contact-role');
+                    let emails = contactCard.querySelectorAll('.contact-email');
+                    
+                    let name1 = names[0] ? names[0].innerText : "CĂLIN CREȚU";
+                    let pos1 = roles[0] ? roles[0].innerText : "CEO Headline Management";
+                    let email1 = emails[0] ? emails[0].innerText : "calin@headliners.ro";
+
+                    let name2 = names[1] ? names[1].innerText : "ELIZA RADU";
+                    let pos2 = roles[1] ? roles[1].innerText : "Project Manager";
+                    let email2 = emails[1] ? emails[1].innerText : "eliza@headliners.ro";
+
+                    let contactText = `${name1}\n${pos1}\n${email1}\n\n${name2}\n${pos2}\n${email2}`;
+                    
+                    slide.addText(contactText, { 
+                        x: panel_x + 0.4, y: panel_y + 1.15, w: panel_w - 0.8, h: 2.5, 
+                        fontFace: 'Arial', fontSize: 10, color: 'FFFFFF',
+                        lineSpacing: 10
+                    });
+
+                    // HLM White Logo
+                }
+
+                // Save Presentation File
+                pptx.writeFile({ fileName: 'Parteneriat_Incarcare_EV_Nibiru.pptx' });
+            } catch (err) {
+                console.error("Eroare la generarea PPTX:", err);
+                alert("A apărut o eroare la descărcarea PPTX: " + err.message + "\nPentru a rezolva problemele de încărcare a imaginilor locale în browser (eroare CORS), vă rugăm să rulați scriptul 'make_standalone.py' din dosar.");
+            }
+        }
+    </script>
+</body>
+</html>
